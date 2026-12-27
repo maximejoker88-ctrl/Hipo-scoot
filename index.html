@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="HIPO SCOUT — recherche universelle de vêtements.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>HIPO SCOUT — Trouve ton style</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="HIPO SCOUT accueil">
+        <span class="brand-mark">H</span><span>HIPO <b>SCOUT</b></span>
+      </a>
+      <span class="beta">BÊTA 0.2</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="pulse"></span> LE SCOUTING COMMENCE ICI</div>
+        <h1>Le vêtement que tu veux.<br><em>Partout sur le web.</em></h1>
+        <p class="intro">Décris librement ce que tu cherches. HIPO SCOUT prépare ta recherche sur plusieurs plateformes.</p>
+      </section>
+
+      <section class="search-panel" aria-label="Recherche de vêtements">
+        <label for="query">QU'EST-CE QUE TU RECHERCHES ?</label>
+        <textarea id="query" rows="2" maxlength="240" placeholder="Ex. : veste zippée grise oversize, style streetwear, taille M…"></textarea>
+        <div class="quick-tags" aria-label="Idées de recherche">
+          <button type="button" class="tag" data-query="Hoodie zippé gris oversize">Hoodie zippé</button>
+          <button type="button" class="tag" data-query="Jean baggy noir">Jean baggy</button>
+          <button type="button" class="tag" data-query="Veste streetwear noire">Veste noire</button>
+        </div>
+
+        <div class="filters">
+          <div class="filter">
+            <label for="budget">BUDGET MAXIMUM</label>
+            <div class="budget-line"><input id="budget" type="range" min="5" max="300" step="5" value="25"><output id="budget-value">25 €</output></div>
+          </div>
+          <div class="filter">
+            <label for="size">TAILLE</label>
+            <select id="size">
+              <option value="">Toutes</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label for="kind">CATÉGORIE</label>
+            <select id="kind">
+              <option value="">Tous les vêtements</option><option>hoodie</option><option>t-shirt</option><option>veste</option><option>pantalon</option><option>jean</option><option>jogging</option><option>short</option><option>manteau</option><option>chaussures</option>
+            </select>
+          </div>
+        </div>
+        <button id="search-btn" class="search-btn"><span>Rechercher partout</span><span aria-hidden="true">↗</span></button>
+        <p class="hint">Aucune annonce n'est inventée : les résultats s'ouvrent sur les plateformes.</p>
+      </section>
+
+      <section id="results" class="results" hidden>
+        <div class="section-head">
+          <div><div class="eyebrow">TES RECHERCHES</div><h2>Où chercher</h2></div>
+          <button id="copy-query" class="copy-btn" type="button">Copier la recherche</button>
+        </div>
+        <div id="source-list" class="source-list"></div>
+      </section>
+
+      <section class="how">
+        <div class="eyebrow">COMMENT ÇA MARCHE</div>
+        <div class="steps">
+          <div class="step"><span>01</span><div><b>Décris ton vêtement</b><p>Écris comme tu veux, sans mots-clés imposés.</p></div></div>
+          <div class="step"><span>02</span><div><b>Choisis où chercher</b><p>Compare les plateformes et leurs annonces.</p></div></div>
+          <div class="step"><span>03</span><div><b>Vérifie avant d'acheter</b><p>Contrôle vendeur, photos, taille, frais et retours.</p></div></div>
+        </div>
+      </section>
+      <div class="notice"><b>Version bêta</b><p>La recherche multi-sites est active. La récupération automatique des photos, prix et vendeurs nécessite des accès API autorisés à chaque marketplace.</p></div>
+    </main>
+    <footer><span>HIPO SCOUT</span><span>SEARCH YOUR STYLE.</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
